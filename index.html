@@ -26,7 +26,9 @@ main{max-width:600px;margin:-28px auto 0;padding:0 12px}
 .sh{display:flex;gap:6px;margin-top:6px}.sh button{border:0;background:#25d366;color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
 .mut{color:var(--mut);font-size:13px}
 .fav{background:#fef9c3}
-</style></head><body>
+</style><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
+</head><body>
 <header><h1>✨ زخرفها</h1><p>اسمك بزخرفة تخطف العين، انسخ وحط</p></header>
 <main>
 <div class="card"><input id="inp" placeholder="اكتب اسمك أو أي نص (عربي أو English)" maxlength="40" oninput="render()">
@@ -84,4 +86,31 @@ function shareLink(){const t=$('inp').value.trim();if(!t){alert('اكتب الا
 (function(){const b=document.createElement('button');b.textContent='🔗 ابعت لينك بالاسم ده لصاحبك';b.style.cssText='margin-top:8px;width:100%;padding:10px;border:0;border-radius:10px;background:#25d366;color:#04210f;font:inherit;font-weight:700;cursor:pointer';b.onclick=shareLink;$('inp').insertAdjacentElement('afterend',b)})();
 try{$('inp').value=new URLSearchParams(location.search).get('n')||localStorage.getItem('zk')||''}catch(e){}
 render();
-</script></body></html>
+</script>
+<!-- muse-fix: localStorage export/import -->
+<div style="margin:12px;text-align:center">
+ <button onclick="museExportLS()">تصدير البيانات</button>
+ <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+</div>
+<script>
+function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+</script>
+
+
+<script>
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
+</script>
+
+<!-- زر تثبيت التطبيق (PWA) -->
+<button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
+<div id="pwa-install-help" hidden>
+  <p><strong>تثبيت يدوي:</strong></p>
+  <ul>
+    <li>أندرويد (Chrome): قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    <li>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+    <li>كمبيوتر (Chrome/Edge): أيقونة التثبيت في شريط العنوان ← «تثبيت».</li>
+  </ul>
+</div>
+<script src="./install.js" defer></script>
+</body></html>
