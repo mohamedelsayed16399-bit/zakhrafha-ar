@@ -27,6 +27,7 @@ main{max-width:600px;margin:-28px auto 0;padding:0 12px}
 .mut{color:var(--mut);font-size:13px}
 .fav{background:#fef9c3}
 </style><link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.svg">
 </head><body>
 <header><h1>✨ زخرفها</h1><p>اسمك بزخرفة تخطف العين، انسخ وحط</p></header>
 <main>
@@ -101,4 +102,15 @@ function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader(
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(function(){}); }
 </script>
 
+<!-- زر تثبيت التطبيق (PWA) -->
+<button id="pwa-install-btn" hidden>تثبيت التطبيق</button>
+<div id="pwa-install-help" hidden>
+  <p><strong>تثبيت يدوي:</strong></p>
+  <ul>
+    <li>أندرويد (Chrome): قائمة ⋮ ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</li>
+    <li>آيفون (Safari): زر المشاركة ← «إضافة إلى الشاشة الرئيسية».</li>
+    <li>كمبيوتر (Chrome/Edge): أيقونة التثبيت في شريط العنوان ← «تثبيت».</li>
+  </ul>
+</div>
+<script src="./install.js" defer></script>
 </body></html>
