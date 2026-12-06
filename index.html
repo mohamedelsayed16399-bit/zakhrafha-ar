@@ -31,7 +31,7 @@ main{max-width:600px;margin:-28px auto 0;padding:0 12px}
 </head><body>
 <header><h1>✨ زخرفها</h1><p>اسمك بزخرفة تخطف العين، انسخ وحط</p></header>
 <main>
-<div class="card"><input id="inp" placeholder="اكتب اسمك أو أي نص (عربي أو English)" maxlength="40" oninput="render()">
+<div class="card"><input id="inp" placeholder="اكتب اسمك أو أي نص (عربي أو English)" maxlength="40">
 <div class="tabs" id="tabs"></div></div>
 <div class="card" id="out"></div>
 <div class="card mut">كل الزخارف رموز يونيكود عادية، تتنسخ وتتلصق في واتساب وإنستجرام وتيك توك وبايو ألعاب الموبايل. بعض التطبيقات ممكن تعرض رمز كمربع حسب خط الجهاز.</div>
@@ -68,8 +68,8 @@ let tab='auto',cur='ar';let FV=[];try{FV=JSON.parse(localStorage.getItem('zkf')|
 const tabs=[['ar','عربي'],['en','English']];
 function isAr(t){return /[\u0600-\u06FF]/.test(t)}
 function render(){const t=$('inp').value.trim()||'محمد';const ar=$('inp').value.trim()?isAr(t):true;if(tab==='auto')cur=ar?'ar':'en';else cur=tab;
- $('tabs').innerHTML=[['auto','تلقائي'],['ar','عربي'],['en','English']].map(([k,n])=>`<button class="tb ${tab===k?'on':''}" onclick="tab='${k}';render()">${n}</button>`).join('');
- const ord=S[cur].map((x,i)=>i).sort((a,b)=>(FV.includes(cur+b)?1:0)-(FV.includes(cur+a)?1:0));$('out').innerHTML=ord.map(i=>{const [n,f]=S[cur][i];let r;try{r=f(t)}catch(e){r=t}return`<div class="it"><div class="t">${esc(r)}<span class="n">${n}</span></div><div style="display:flex;flex-direction:column;gap:6px;align-items:stretch"><button class="cp" onclick="cp(this,${i})">نسخ</button><div class="sh"><button onclick="wa(${i})">واتساب</button><button style="background:#6366f1" onclick="img(${i})">صورة</button><button style="background:${FV.includes(cur+i)?'#f59e0b':'#94a3b8'}" onclick="fav(${i})">${FV.includes(cur+i)?'★':'☆'}</button></div></div></div>`}).join('');
+ $('tabs').innerHTML=[['auto','تلقائي'],['ar','عربي'],['en','English']].map(([k,n])=>`<button class="tb ${tab===k?'on':''}" data-tab="${k}">${n}</button>`).join('');
+ const ord=S[cur].map((x,i)=>i).sort((a,b)=>(FV.includes(cur+b)?1:0)-(FV.includes(cur+a)?1:0));$('out').innerHTML=ord.map(i=>{const [n,f]=S[cur][i];let r;try{r=f(t)}catch(e){r=t}return`<div class="it"><div class="t">${esc(r)}<span class="n">${n}</span></div><div style="display:flex;flex-direction:column;gap:6px;align-items:stretch"><button class="cp" data-act="cp" data-i="${i}">نسخ</button><div class="sh"><button data-act="wa" data-i="${i}">واتساب</button><button style="background:#6366f1" data-act="img" data-i="${i}">صورة</button><button style="background:${FV.includes(cur+i)?'#f59e0b':'#94a3b8'}" data-act="fav" data-i="${i}">${FV.includes(cur+i)?'★':'☆'}</button></div></div></div>`}).join('');
  try{localStorage.setItem('zk',$('inp').value)}catch(e){}}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function fav(i){const k=cur+i,x=FV.indexOf(k);x<0?FV.push(k):FV.splice(x,1);try{localStorage.setItem('zkf',JSON.stringify(FV))}catch(e){}render()}
@@ -85,16 +85,21 @@ async function cp(b,i){const v=val(i);try{await navigator.clipboard.writeText(v)
 function shareLink(){const t=$('inp').value.trim();if(!t){alert('اكتب الاسم الأول');return}const u=location.origin+location.pathname+'?n='+encodeURIComponent(t);const m='شوف اسم "'+t+'" بعشرات الزخارف 👇\n'+u;if(navigator.share){navigator.share({title:'زخرفها',text:m}).catch(()=>{});return}window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')}
 (function(){const b=document.createElement('button');b.textContent='🔗 ابعت لينك بالاسم ده لصاحبك';b.style.cssText='margin-top:8px;width:100%;padding:10px;border:0;border-radius:10px;background:#25d366;color:#04210f;font:inherit;font-weight:700;cursor:pointer';b.onclick=shareLink;$('inp').insertAdjacentElement('afterend',b)})();
 try{$('inp').value=new URLSearchParams(location.search).get('n')||localStorage.getItem('zk')||''}catch(e){}
+$('inp').addEventListener('input',render);
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render()}});
+$('out').addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b)return;const i=+b.dataset.i;if(b.dataset.act==='cp')cp(b,i);else if(b.dataset.act==='wa')wa(i);else if(b.dataset.act==='img')img(i);else if(b.dataset.act==='fav')fav(i)});
 render();
 </script>
 <!-- muse-fix: localStorage export/import -->
 <div style="margin:12px;text-align:center">
- <button onclick="museExportLS()">تصدير البيانات</button>
- <label style="cursor:pointer">استيراد <input type="file" accept=".json" style="display:none" onchange="museImportLS(this)"></label>
+ <button id="btn-export-ls">تصدير البيانات</button>
+ <label style="cursor:pointer">استيراد <input type="file" id="import-ls" accept=".json" style="display:none"></label>
 </div>
 <script>
 function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
 function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+document.getElementById('btn-export-ls').addEventListener('click',museExportLS);
+document.getElementById('import-ls').addEventListener('change',function(){museImportLS(this);});
 </script>
 
 
