@@ -28,7 +28,9 @@ main{max-width:600px;margin:-28px auto 0;padding:0 12px}
 .fav{background:#fef9c3}
 </style><link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
-</head><body>
+<style>/* simfix-2026-12-06 tap targets: min touch size 44x44px (simulation #5) */
+button,[role="button"],input[type="button"],input[type="submit"],input[type="reset"]{min-height:44px;min-width:44px}
+</style></head><body>
 <header><h1>✨ زخرفها</h1><p>اسمك بزخرفة تخطف العين، انسخ وحط</p></header>
 <main>
 <div class="card"><input id="inp" placeholder="اكتب اسمك أو أي نص (عربي أو English)" maxlength="40">
