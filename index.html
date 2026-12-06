@@ -18,12 +18,12 @@ main{max-width:600px;margin:-28px auto 0;padding:0 12px}
 .tabs{display:flex;gap:8px;overflow-x:auto;margin-top:10px}
 .tb{flex:0 0 auto;border:0;background:#cffafe;border-radius:99px;padding:8px 14px;font:inherit;cursor:pointer;color:var(--ink)}
 .tb.on{background:var(--pri);color:#fff;font-weight:700}
-.it{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px dashed #e2e8f0;padding:10px 0}
-.it .t{flex:1;font-size:20px;word-break:break-word;line-height:1.7}
+.it{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;border-bottom:1px dashed #e2e8f0;padding:10px 0}
+.it .t{flex:1;min-width:0;font-size:20px;word-break:break-word;line-height:1.7}
 .it .n{font-size:11px;color:var(--mut);display:block}
 .cp{border:0;background:var(--pri);color:#fff;border-radius:10px;padding:8px 14px;font:inherit;font-weight:700;cursor:pointer;flex:0 0 auto}
 .cp.ok{background:#16a34a}
-.sh{display:flex;gap:6px;margin-top:6px}.sh button{border:0;background:#25d366;color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.sh{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}.sh button{border:0;background:#25d366;color:#fff;border-radius:8px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
 .mut{color:var(--mut);font-size:13px}
 .fav{background:#fef9c3}
 </style><link rel="manifest" href="manifest.json">
@@ -86,7 +86,7 @@ function img(i){const t=val(i),c=document.createElement('canvas');c.width=c.heig
 function val(i){const t=$('inp').value.trim()||'محمد';return S[cur][i][1](t)}
 async function cp(b,i){const v=val(i);try{await navigator.clipboard.writeText(v)}catch(e){const a=document.createElement('textarea');a.value=v;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
  b.textContent='اتنسخ ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='نسخ';b.classList.remove('ok')},1200)}
-function shareLink(){const t=$('inp').value.trim();if(!t){alert('اكتب الاسم الأول');return}const u=location.origin+location.pathname+'?n='+encodeURIComponent(t);const m='شوف اسم "'+t+'" بعشرات الزخارف 👇\n'+u;if(navigator.share){navigator.share({title:'زخرفها',text:m}).catch(()=>{});return}window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')}
+function shareLink(){const t=$('inp').value.trim();if(!t){museToast('اكتب الاسم الأول');return}const u=location.origin+location.pathname+'?n='+encodeURIComponent(t);const m='شوف اسم "'+t+'" بعشرات الزخارف 👇\n'+u;if(navigator.share){navigator.share({title:'زخرفها',text:m}).catch(()=>{});return}window.open('https://wa.me/?text='+encodeURIComponent(m),'_blank')}
 (function(){const b=document.createElement('button');b.textContent='🔗 ابعت لينك بالاسم ده لصاحبك';b.style.cssText='margin-top:8px;width:100%;padding:10px;border:0;border-radius:10px;background:#25d366;color:#04210f;font:inherit;font-weight:700;cursor:pointer';b.onclick=shareLink;$('inp').insertAdjacentElement('afterend',b)})();
 try{$('inp').value=new URLSearchParams(location.search).get('n')||localStorage.getItem('zk')||''}catch(e){}
 $('inp').addEventListener('input',render);
@@ -101,7 +101,8 @@ render();
 </div>
 <script>
 function museExportLS(){var d={};for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);d[k]=localStorage.getItem(k);}var b=new Blob([JSON.stringify(d)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='backup.json';a.click();}
-function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){alert('ملف غير صالح');}};r.readAsText(f);}
+function museToast(m){var t=document.getElementById('muse-toast');if(!t){t=document.createElement('div');t.id='muse-toast';t.setAttribute('role','alert');t.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 18px;border-radius:12px;font-size:15px;z-index:99999;box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center';document.body.appendChild(t);}t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(function(){t.style.display='none';},3000);}
+function museImportLS(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var d=JSON.parse(r.result);Object.keys(d).forEach(function(k){localStorage.setItem(k,d[k]);});location.reload();}catch(e){museToast('ملف غير صالح');}};r.readAsText(f);}
 document.getElementById('btn-export-ls').addEventListener('click',museExportLS);
 document.getElementById('import-ls').addEventListener('change',function(){museImportLS(this);});
 </script>
