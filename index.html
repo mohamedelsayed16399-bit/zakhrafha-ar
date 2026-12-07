@@ -68,7 +68,7 @@ const S={
   ['إطار ملكي',t=>'꧁༺ '+mapL(t,0x1D4D0,0x1D4EA)+' ༻꧂'],['نجوم',t=>'★彡 '+mapL(t,0x1D400,0x1D41A)+' 彡★'],['قلوب',t=>'♡ '+mapL(t,0x1D49C,0x1D4B6)+' ♡'],['تاج',t=>'♛ '+smallcaps(t)+' ♛'],['متباعد',t=>sp(mapL(t,0x1D400,0x1D41A))],
   ['أجنحة',t=>'꧁༒ '+mapL(t,0x1D468,0x1D482)+' ༒꧂'],['برق',t=>'⚡ '+mapL(t,0x1D5D4,0x1D5EE)+' ⚡'],['أقواس ملكية',t=>'『 '+mapL(t,0x1D538,0x1D552)+' 』']]
 };
-let tab='auto',cur='ar';let FV=[];try{FV=JSON.parse(localStorage.getItem('zkf')||'[]')}catch(e){}
+let tab='auto',cur='ar';let FV=[];try{FV=JSON.parse(localStorage.getItem('zkf')||'[]')}catch(e){}if(!Array.isArray(FV))FV=[];
 const tabs=[['ar','عربي'],['en','English']];
 function isAr(t){return /[\u0600-\u06FF]/.test(t)}
 function render(){const t=$('inp').value.trim()||'محمد';const ar=$('inp').value.trim()?isAr(t):true;if(tab==='auto')cur=ar?'ar':'en';else cur=tab;
