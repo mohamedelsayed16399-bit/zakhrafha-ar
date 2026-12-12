@@ -1,5 +1,5 @@
 // service worker — التحديثات توصل للمستخدم على طول، والأوفلاين لسه شغال
-const CACHE = 'zakhrafha-ar-v7';
+const CACHE = 'zakhrafha-ar-v8';
 const PREFIX = 'zakhrafha-ar-';
 const CORE = ['./', './index.html'];
 function isOwnCache(k) { return k.startsWith(PREFIX) && k !== CACHE; }
